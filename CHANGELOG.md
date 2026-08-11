@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-08-11
+
+- **Builds on released Mojo 1.0.** The pixi channel moved from
+  `max-nightly` to `max` and the dependency pin from `>=1.0.0b3.dev…` to
+  `>=1.0,<2`; CI installs `mojo==1.0.0` from PyPI instead of the nightly
+  index with `--prerelease allow`. The weekly drift check still runs
+  against the latest nightly, so the repo still reports when the language
+  moves under it.
+- **1.0 source fixes.** `_Parser.parse_body`'s `stops` list and
+  `_make_loop`'s `keys`/`values` are now annotated (`List[String]` and
+  `List[TemplateValue]`). Under 1.0 a bare list expression builds an
+  `Array`, which no longer converts to a `List` parameter.
+- README test count corrected: 59 → 104.
 
 - New `template.errors` module (exported from the package), following the
   error-reporting pattern shared across the mojo-* parser suite:

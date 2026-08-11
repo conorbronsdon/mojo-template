@@ -697,7 +697,11 @@ struct _Parser(Copyable, Movable):
         var cond_base = content_off + self._word_end(inner, String("if"))
         conds.append(self.parse_expr_string(cond_src, cond_base))
         self.pos += 1  # consume the {% if %}
-        var stops = [String("elif"), String("else"), String("endif")]
+        var stops: List[String] = [
+            String("elif"),
+            String("else"),
+            String("endif"),
+        ]
         branches.append(self.parse_body(stops, depth + 1, opened_at))
         var else_body = List[Int]()
         var has_else = False

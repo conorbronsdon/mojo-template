@@ -5,7 +5,7 @@
 **A Jinja-flavored template engine in pure Mojo, verified byte-for-byte against Jinja2. No Python dependencies, no FFI.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
-[![Mojo](https://img.shields.io/badge/Mojo-1.0.0b3%2B_nightly-orange?style=flat-square)](https://mojolang.org)
+[![Mojo](https://img.shields.io/badge/Mojo-1.0-orange?style=flat-square)](https://mojolang.org)
 [![Podcast](https://img.shields.io/badge/Podcast-Chain_of_Thought-purple?style=flat-square)](https://chainofthought.show/?utm_source=github&utm_medium=referral&utm_campaign=repo-readme&utm_content=mojo-template)
 [![X](https://img.shields.io/badge/X-@ConorBronsdon-black?style=flat-square&logo=x)](https://x.com/ConorBronsdon)
 
@@ -157,11 +157,11 @@ Or with uv:
 
 ```bash
 uv venv
-uv pip install mojo --index https://whl.modular.com/nightly/simple/ --prerelease allow
+uv pip install mojo
 .venv/bin/mojo run -I src test/test_template.mojo
 ```
 
-Requires a Mojo nightly (`>=1.0.0b3`).
+Requires Mojo 1.0 or newer.
 
 ## Usage
 
@@ -175,12 +175,12 @@ body built from a nested context with a loop and a conditional).
 ## Tests
 
 ```bash
-pixi run test    # 59 tests: per-feature + Jinja2 fixture parity
+pixi run test    # 104 tests: per-feature, Jinja2 parity, error positions
 pixi run demo    # render the example email
 pixi run fuzz "{% for x in items %}{{ x }}{% endfor %}"
 ```
 
-59 tests total, all green, plus Jinja2 byte-compatibility: Jinja2's
+104 tests total, all green, plus Jinja2 byte-compatibility: Jinja2's
 escaping and whitespace defaults (`autoescape=True`) are the spec.
 `test/data/gen_fixtures.py` renders 43 templates against a shared context
 with Jinja2 and writes the outputs to `test/data/fixtures/manifest.txt`;
