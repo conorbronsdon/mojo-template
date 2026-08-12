@@ -356,7 +356,7 @@ def _apply_filter(
 
 
 def _make_loop(index0: Int, length: Int) raises -> TemplateValue:
-    var keys = [
+    var keys: List[String] = [
         String("index"),
         String("index0"),
         String("first"),
@@ -365,7 +365,7 @@ def _make_loop(index0: Int, length: Int) raises -> TemplateValue:
         String("revindex"),
         String("revindex0"),
     ]
-    var values = [
+    var values: List[TemplateValue] = [
         TemplateValue(index0 + 1),
         TemplateValue(index0),
         TemplateValue(index0 == 0),
